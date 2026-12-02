@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Помощь рядом — практикум о людях с инвалидностью</title>
+<meta name="description" content="Два коротких дня о том, как общаться с людьми с инвалидностью, помогать уместно и замечать барьеры вокруг. Теория, мифы и тест с разбором.">
+<meta name="theme-color" content="#f4f1e9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Помощь рядом">
+<meta property="og:description" content="Практикум для школьников: этикет, доступная среда и права людей с инвалидностью. Два дня, двадцать вопросов с разбором.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317564a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23fffdf7' stroke-width='4'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("g49.identity.v1")) {
+      document.documentElement.classList.add("has-student");
+    } else {
+      document.documentElement.classList.add("is-gate");
+    }
+  } catch (e) {
+    document.documentElement.classList.add("is-gate");
+  }
+})();
+</script>
+<style>
+:root {
+  --paper: #f4f1e9;
+  --surface: #fffdf7;
+  --ink: #18211f;
+  --muted: #5a6562;
+  --line: #d7d0c1;
+  --line-soft: #e7e1d4;
+  --green: #17564a;
+  --green-deep: #0f3d35;
+  --green-soft: #e3ece7;
+  --red: #9a3a2e;
+  --red-soft: #f8eae7;
+  --good: #2b6a45;
+  --good-soft: #e9f2ea;
+  --font: "Times New Roman", Times, "Liberation Serif", serif;
+  --wrap: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+html.is-gate,
+html.is-gate body { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+}
+
+h1, h2, h3, p, ul, ol { margin-top: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+::selection { background: var(--green); color: var(--surface); }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - 48px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus { transform: translateY(0); }
+
+.kicker {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.has-student .gate { display: none; }
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gate-deco {
+  position: absolute;
+  top: -28vmax;
+  right: -18vmax;
+  width: 64vmax;
+  height: 64vmax;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gate-deco::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+}
+
+.gate-inner {
+  position: relative;
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+}
+
+.gate h1 {
+  margin: 0 0 22px;
+  font-size: clamp(52px, 8vw, 92px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.gate-lede {
+  max-width: 46ch;
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gate-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.gate-points li { display: flex; align-items: baseline; gap: 7px; }
+.gate-points span { font-size: 22px; color: var(--green); }
+
+.gate-form {
+  padding: clamp(22px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -50px rgba(24, 33, 31, 0.6);
+}
+
+.form-title { margin: 0 0 4px; font-size: 24px; font-weight: 700; }
+.form-sub { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+.field { margin-bottom: 12px; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 18px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.field input[aria-invalid="true"] { border-color: var(--red); }
+
+.field-error {
+  min-height: 18px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--red);
+}
+
+.field-hint { margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.privacy { margin: 14px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover { background: var(--green); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-wide { width: 100%; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover { background: var(--green-soft); border-color: var(--green); }
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.link-btn:hover { color: var(--ink); text-decoration-color: var(--green); }
+.danger { color: var(--red); }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244, 241, 233, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.who-name {
+  max-width: 46vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero { padding: clamp(44px, 7vw, 88px) 0 clamp(36px, 5vw, 60px); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: end;
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  font-size: clamp(42px, 6.4vw, 86px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-title:focus { outline: none; }
+
+.lede {
+  max-width: 56ch;
+  margin: 0 0 26px;
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.55;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rules { border-top: 2px solid var(--ink); padding-top: 18px; }
+.rules ol { margin: 0; padding: 0; list-style: none; }
+
+.rules li {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rules-num {
+  padding-top: 3px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+
+.rules li p { margin: 0; font-size: 19px; line-height: 1.3; }
+.rules-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+
+.statement {
+  padding: clamp(32px, 5vw, 52px) 0;
+  background: var(--green-deep);
+  color: #f7f3e8;
+}
+
+.statement-text {
+  max-width: 30ch;
+  margin: 0;
+  font-size: clamp(24px, 3.4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.statement-sub {
+  margin: 16px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+.section-myths { background: #efebe1; }
+
+.section-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 44px); }
+
+.section-head h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.section-lede {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--paper);
+}
+
+.card-num { margin-bottom: 14px; font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+
+.card h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.2; }
+
+.card p { margin: 0 0 14px; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
+
+.more { margin-top: auto; }
+
+.more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 18px; line-height: 1; }
+.more[open] summary::after { content: "–"; }
+
+.more-body { padding-top: 6px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.more-body p { margin: 0; }
+.more-body ul { margin: 0; padding-left: 18px; }
+.more-body li { margin-bottom: 7px; }
+.more-body li:last-child { margin-bottom: 0; }
+
+.law {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.law-item b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--green);
+}
+
+.law-item span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+.law-note {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 15px;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 20px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.fact-number {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.fact-text { max-width: 46ch; margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+.fact-text span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.myths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.myth {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.myth-text { margin: 0; font-size: 19px; line-height: 1.35; }
+.myth-actions { display: flex; gap: 8px; }
+
+.myth-btn {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.myth-btn:hover { border-color: var(--ink); }
+.myth-btn:disabled { opacity: 1; cursor: default; }
+.myth-btn.is-right { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.myth-btn.is-wrong { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+.myth-explain {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.myth-explain b { color: var(--ink); }
+
+.test-shell {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  scroll-margin-top: 84px;
+}
+
+.day-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 20px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab:last-child { border-right: 0; }
+.tab:hover:not(.is-active) { background: var(--green-soft); }
+.tab.is-active { background: var(--ink); color: var(--surface); }
+.tab-day { font-size: 17px; font-weight: 700; }
+.tab-sub { font-size: 13px; color: var(--muted); }
+.tab.is-active .tab-sub { color: rgba(255, 253, 247, 0.7); }
+
+.panel { min-height: 360px; padding: clamp(22px, 4vw, 44px); }
+.panel:focus { outline: none; }
+
+.day-intro { max-width: 620px; }
+.day-intro h3 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+.day-intro p { max-width: 58ch; margin: 0 0 20px; color: var(--muted); }
+
+.day-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.day-facts li { display: flex; align-items: center; gap: 8px; }
+.day-facts li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
+
+.last-result { margin: 0 0 20px; font-size: 15px; color: var(--muted); }
+.last-result b { color: var(--ink); }
+
+.locked { max-width: 560px; padding: 8px 0; }
+
+.locked-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--green);
+}
+
+.locked h3 { margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+.locked p { max-width: 54ch; margin: 0 0 22px; color: var(--muted); }
+
+.quiz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.quiz-count b { color: var(--ink); }
+.quiz-score b { color: var(--green); }
+
+.bar { height: 3px; margin: 12px 0 28px; background: var(--line-soft); overflow: hidden; }
+.bar-fill { display: block; width: 0; height: 100%; background: var(--green); transition: width 0.35s ease; }
+
+.q-text {
+  max-width: 46ch;
+  margin: 0 0 22px;
+  font-size: clamp(21px, 2.6vw, 27px);
+  line-height: 1.3;
+}
+.q-text:focus { outline: none; }
+
+.options { display: grid; gap: 10px; }
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.option:hover:not([aria-disabled="true"]) { border-color: var(--ink); background: #faf7ef; }
+.option[aria-disabled="true"] { cursor: default; }
+
+.letter {
+  flex: 0 0 30px;
+  height: 30px;
+  margin-top: -2px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.option.is-correct { border-color: var(--good); background: var(--good-soft); }
+.option.is-correct .letter { border-color: var(--good); color: var(--good); }
+.option.is-wrong { border-color: var(--red); background: var(--red-soft); }
+.option.is-wrong .letter { border-color: var(--red); color: var(--red); }
+.option.is-muted { opacity: 0.62; }
+
+.feedback {
+  max-width: 70ch;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--green);
+  background: var(--green-soft);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.feedback:empty { display: none; }
+.feedback p { margin: 0; }
+.feedback.is-bad { border-color: var(--red); background: var(--red-soft); }
+
+.quiz-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.quiz-hint { margin: 0; font-size: 13px; color: var(--muted); }
+
+.result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+}
+
+.ring { position: relative; width: 132px; height: 132px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 6; }
+.ring-track { stroke: var(--line-soft); }
+.ring-fill {
+  stroke: var(--green);
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: var(--offset);
+  animation: ring 1.1s ease-out 0.1s both;
+}
+
+@keyframes ring { from { stroke-dashoffset: 326.73; } }
+
+.ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ring-text b { font-size: 40px; }
+.ring-text span { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+.result-copy h3 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+.result-copy > p { max-width: 52ch; margin: 0; color: var(--muted); }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.result-copy .result-note { margin: 12px 0 0; font-size: 14px; }
+
+.review { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+.review summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+
+.review summary::-webkit-details-marker { display: none; }
+.review summary span { margin-left: auto; margin-right: 14px; font-size: 14px; color: var(--muted); }
+.review summary::after { content: "+"; font-size: 18px; line-height: 1; }
+.review[open] summary::after { content: "–"; }
+
+.review ol { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.review li { padding-top: 12px; border-top: 1px solid var(--line-soft); font-size: 15px; }
+.review-q { margin: 0 0 6px; }
+.review-a { margin: 0; font-size: 14px; color: var(--muted); }
+.review-a.is-good { color: var(--good); }
+.review-a.is-bad { color: var(--red); }
+
+.test-note { max-width: 70ch; margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
+.footer { padding: 28px 0 34px; border-top: 1px solid var(--line); }
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-actions { display: flex; gap: 18px; flex-wrap: wrap; }
+.credit { margin: 0; font-size: 14px; color: var(--muted); }
+
+.dialog {
+  width: min(880px, calc(100% - 28px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.dialog::backdrop { background: rgba(24, 33, 31, 0.45); }
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 0;
+}
+
+.dialog-head h2 { margin: 0; font-size: 28px; line-height: 1.1; }
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-btn:hover { border-color: var(--ink); }
+
+.dialog-note {
+  max-width: 70ch;
+  margin: 10px 28px 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.table-wrap { padding: 0 28px; overflow-x: auto; }
+.table-wrap table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 14px; }
+
+.table-wrap th,
+.table-wrap td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table-wrap th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table-wrap td.answers { white-space: normal; min-width: 190px; letter-spacing: 0.04em; }
+
+.empty {
+  padding: 28px;
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 28px 24px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  padding: 10px 18px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 960px) {
+  .gate { align-items: flex-start; }
+  .gate-inner { grid-template-columns: 1fr; gap: 32px; width: min(560px, 100%); }
+  .gate h1 { font-size: clamp(48px, 13vw, 64px); }
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .cards { grid-template-columns: 1fr; }
+  .law { grid-template-columns: 1fr; gap: 16px; }
+  .myths { grid-template-columns: 1fr; }
+  .result { grid-template-columns: 1fr; justify-items: start; gap: 22px; }
+}
+
+@media (max-width: 700px) {
+  .wrap { width: min(var(--wrap), 100% - 32px); }
+  .gate { padding: 22px 16px; }
+  .gate-inner { gap: 20px; }
+  .gate h1 { margin-bottom: 14px; font-size: 42px; }
+  .gate-lede { margin-bottom: 18px; font-size: 16px; line-height: 1.45; }
+  .gate-points { display: none; }
+  .gate-form { padding: 18px; }
+  .form-sub { margin-bottom: 14px; }
+  .field { margin-bottom: 8px; }
+  .hero-title { font-size: clamp(38px, 11vw, 56px); }
+  .section-head h2 { font-size: 30px; }
+  .statement-text { font-size: 26px; }
+  .day-tabs { grid-template-columns: 1fr; }
+  .tab { border-right: 0; border-bottom: 1px solid var(--line); }
+  .tab:last-child { border-bottom: 0; }
+  .panel { min-height: 0; padding: 20px; }
+  .quiz-foot { flex-direction: column-reverse; align-items: stretch; gap: 12px; }
+  .quiz-foot .btn { width: 100%; }
+  .quiz-hint { text-align: center; }
+  .result .ring { width: 112px; height: 112px; }
+  .result .ring-text b { font-size: 34px; }
+  .result-actions { flex-direction: column; align-items: stretch; }
+  .result-actions .btn { width: 100%; }
+  .footer-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dialog-head { padding: 20px 20px 0; }
+  .dialog-note { margin: 10px 20px 16px; }
+  .table-wrap { padding: 0 20px; }
+  .dialog-actions { padding: 16px 20px 20px; }
+}
+
+@media (max-width: 460px) {
+  .topbar-inner { min-height: 56px; }
+  .brand-name { font-size: 16px; }
+  .brand-mark { width: 16px; height: 16px; }
+  .who { gap: 10px; }
+  .who-name { max-width: 38vw; }
+  .hero-meta { flex-direction: column; gap: 4px; }
+  .hero-meta [aria-hidden="true"] { display: none; }
+  .gate h1 { font-size: 40px; }
+  .gate-form { padding: 18px; }
+  .statement-sub { font-size: 11px; }
+  .law-item b { font-size: 20px; }
+  .fact { gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#theory">Перейти к теории</a>
+
+<div class="gate" id="gate">
+  <div class="gate-deco" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <div class="gate-copy">
+      <p class="kicker">Практикум · два дня</p>
+      <h1>Помощь<br>рядом</h1>
+      <p class="gate-lede">Короткий разговор о людях с инвалидностью: как общаться, как помогать и почему доступная среда нужна каждому.</p>
+      <ul class="gate-points">
+        <li><span>10</span> вопросов сегодня</li>
+        <li><span>10</span> — на следующий день</li>
+        <li><span>0</span> таймеров и спешки</li>
+      </ul>
+    </div>
+    <form class="gate-form" id="startForm" novalidate>
+      <p class="form-title">Представься</p>
+      <p class="form-sub">Так результат попадёт в журнал класса.</p>
+      <div class="field">
+        <label for="firstName">Имя</label>
+        <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="30" placeholder="Иван" aria-describedby="firstNameError">
+        <p class="field-error" id="firstNameError"></p>
+      </div>
+      <div class="field">
+        <label for="surname">Фамилия</label>
+        <input id="surname" name="surname" type="text" autocomplete="family-name" maxlength="30" placeholder="Петров" aria-describedby="surnameError">
+        <p class="field-error" id="surnameError"></p>
+      </div>
+      <div class="field">
+        <label for="className">Класс</label>
+        <input id="className" name="className" type="text" inputmode="text" autocomplete="off" maxlength="3" placeholder="8Б" aria-describedby="classNameError classNameHint">
+        <p class="field-error" id="classNameError"></p>
+        <p class="field-hint" id="classNameHint">Номер класса (1–11) и буква от А до Д. Например, 8Б или 10А.</p>
+      </div>
+      <button class="btn btn-primary btn-wide" type="submit">Начать</button>
+      <p class="privacy">Результаты сохраняются в браузере и отправляются в общую таблицу класса.</p>
+      <noscript><p class="privacy">Для теста нужен JavaScript: включи его в настройках браузера.</p></noscript>
+    </form>
+  </div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Помощь рядом — в начало">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Помощь рядом</span>
+    </a>
+    <div class="who">
+      <span class="who-name" id="whoName"></span>
+      <button class="link-btn" type="button" id="changeStudent">Сменить</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Гимназия № 49 · практикум</p>
+        <h1 class="hero-title" id="heroTitle" tabindex="-1">Сначала человек.<br>Потом — особенность.</h1>
+        <p class="lede">Инвалидность — это не про «других людей». Это про пандусы, субтитры, школьные кабинеты и наше внимание. Два коротких дня — чтобы научиться помогать уместно.</p>
+        <p class="hero-meta"><span>10 + 10 вопросов</span><span aria-hidden="true">·</span><span>Разбор после каждого ответа</span><span aria-hidden="true">·</span><span>Без таймера</span></p>
+      </div>
+      <aside class="rules" aria-labelledby="rulesTitle">
+        <p class="kicker" id="rulesTitle">Три правила</p>
+        <ol>
+          <li><span class="rules-num">01</span><p>Спросить, прежде чем помогать.</p></li>
+          <li><span class="rules-num">02</span><p>Говорить с человеком, а не о нём.</p></li>
+          <li><span class="rules-num">03</span><p>Помогать с уважением, а не из жалости.</p></li>
+        </ol>
+        <p class="rules-note">Отказ от помощи — тоже нормальный ответ.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="statement-text">В законе — «инвалид». В разговоре — «человек с инвалидностью».</p>
+      <p class="statement-sub">Сначала человек. Потом — особенность.</p>
+    </div>
+  </section>
+
+  <section class="section" id="theory">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01 · Теория</p>
+        <h2>Что важно знать</h2>
+        <p class="section-lede">Пять минут чтения — и станет понятнее, как вести себя так, чтобы никого не задеть.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-num">01</span>
+          <h3>Инвалидность — не болезнь</h3>
+          <p>По закону инвалид — человек, у которого из-за нарушения здоровья ограничена жизнедеятельность и которому нужны особые условия. В общении важнее другое: перед тобой человек, а не диагноз.</p>
+          <details class="more">
+            <summary>Подробнее</summary>
+            <div class="more-body">
+              <p>Корректная формулировка — «человек с инвалидностью»: сначала человек, потом особенность. Слово «инвалид» остаётся юридическим термином, например в законе № 181-ФЗ.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="card-num">02</span>
+          <h3>Нарушения бывают разными</h3>
+          <p>Зрение, слух, речь, движение, психика, хронические заболевания. Внешность не говорит о возможностях человека: многие нарушения не видны.</p>
+          <details class="more">
+            <summary>Подробнее</summary>
+            <div class="more-body">
+              <ul>
+                <li>Незрячий — человек с полной или почти полной потерей зрения.</li>
+                <li>Глухие и слабослышащие общаются жестами, письмом или читают по губам.</li>
+                <li>Кто-то пользуется креслом-коляской, тростью или протезом.</li>
+                <li>«Невидимая» инвалидность: по виду не понять, но человеку нужны тишина, перерыв или другой темп.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="card-num">03</span>
+          <h3>Этикет проще, чем кажется</h3>
+          <p>Главное правило: спросить, а не решать за человека. Помощь, о которой не просили, часто мешает.</p>
+          <details class="more">
+            <summary>Подробнее</summary>
+            <div class="more-body">
+              <ul>
+                <li>Предложи помощь и уточни, как именно её оказать. Отказ — нормально.</li>
+                <li>Говори с человеком, а не с сопровождающим. Если рядом переводчик жестового языка, смотри на собеседника.</li>
+                <li>Собаку-поводыря не гладят и не отвлекают: она работает.</li>
+                <li>С незрячим человеком предложи руку и предупреди о ступеньках. Не тяни за руку.</li>
+                <li>Не жалей и не хвали за «мужество»: обычное общение лучше жалости.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="card">
+          <span class="card-num">04</span>
+          <h3>Доступная среда — это не только пандус</h3>
+          <p>Лифты, тактильная плитка, субтитры, понятные вывески, сайты, которыми удобно пользоваться с клавиатуры. Доступность помогает всем: и человеку с инвалидностью, и родителю с коляской, и тебе с растянутой ногой.</p>
+          <details class="more">
+            <summary>Подробнее</summary>
+            <div class="more-body">
+              <ul>
+                <li>Уклон пандуса по нормам — около 5% (примерно 1:20). Круче — опасно.</li>
+                <li>Тактильная плитка подсказывает незрячим направление и предупреждает о препятствиях.</li>
+                <li>Субтитры нужны не только глухим: в шуме или без звука видео понятнее всем.</li>
+                <li>Разумное приспособление на работе и в школе — переставить стол, купить гарнитуру, изменить график.</li>
+                <li>Доступный сайт: контрастный текст, подписи к картинкам, управление с клавиатуры.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <aside class="law" aria-label="Права и документы">
+        <div class="law-item"><b>181-ФЗ</b><span>Закон «О социальной защите инвалидов в РФ»</span></div>
+        <div class="law-item"><b>2012</b><span>Россия ратифицировала Конвенцию ООН о правах инвалидов</span></div>
+        <div class="law-item"><b>ИПРА</b><span>Индивидуальная программа реабилитации и абилитации</span></div>
+        <p class="law-note">Принцип, который помогает принимать решения: «Ничего о нас без нас».</p>
+      </aside>
+
+      <aside class="fact">
+        <p class="fact-number">≈ 1,3 млрд</p>
+        <p class="fact-text">человек в мире живут с инвалидностью — около 16% населения планеты.<span>ВОЗ, 2021</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-myths" id="myths">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">02 · Проверь себя</p>
+        <h2>Миф или правда</h2>
+        <p class="section-lede">Четыре утверждения. Выбери ответ — и увидишь объяснение.</p>
+      </div>
+      <div class="myths">
+        <article class="myth" data-verdict="myth">
+          <p class="myth-text">«Инвалидность всегда заметна по внешнему виду»</p>
+          <div class="myth-actions">
+            <button class="myth-btn" type="button" data-choice="myth">Миф</button>
+            <button class="myth-btn" type="button" data-choice="truth">Правда</button>
+          </div>
+          <p class="myth-explain" hidden><b>Миф.</b> Многие нарушения — слух, зрение, хронические болезни — не видны. Не делай выводов по внешности.</p>
+        </article>
+        <article class="myth" data-verdict="myth">
+          <p class="myth-text">«Помогать нужно всегда, даже если не просят»</p>
+          <div class="myth-actions">
+            <button class="myth-btn" type="button" data-choice="myth">Миф</button>
+            <button class="myth-btn" type="button" data-choice="truth">Правда</button>
+          </div>
+          <p class="myth-explain" hidden><b>Миф.</b> Сначала спроси. Непрошеная помощь может быть неприятна или даже опасна.</p>
+        </article>
+        <article class="myth" data-verdict="truth">
+          <p class="myth-text">«Человек на кресле-коляске может учиться и работать»</p>
+          <div class="myth-actions">
+            <button class="myth-btn" type="button" data-choice="myth">Миф</button>
+            <button class="myth-btn" type="button" data-choice="truth">Правда</button>
+          </div>
+          <p class="myth-explain" hidden><b>Правда.</b> Барьер чаще не в здоровье, а в среде: лестницы, узкие двери, недоступный транспорт.</p>
+        </article>
+        <article class="myth" data-verdict="myth">
+          <p class="myth-text">«С незрячим человеком нужно говорить громче»</p>
+          <div class="myth-actions">
+            <button class="myth-btn" type="button" data-choice="myth">Миф</button>
+            <button class="myth-btn" type="button" data-choice="truth">Правда</button>
+          </div>
+          <p class="myth-explain" hidden><b>Миф.</b> Громче — это про слух, и то не всегда. Зрение и слух — разные вещи.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="test">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">03 · Тест</p>
+        <h2>Два дня, двадцать вопросов</h2>
+        <p class="section-lede">Один верный вариант из четырёх, один балл за ответ. День 2 откроется на следующий день после первого.</p>
+      </div>
+      <div class="test-shell">
+        <div class="day-tabs" role="group" aria-label="Выбор дня">
+          <button class="tab is-active" type="button" data-day="1" aria-pressed="true">
+            <span class="tab-day">День 1</span>
+            <span class="tab-sub">Основы · 10 вопросов</span>
+          </button>
+          <button class="tab" type="button" data-day="2" aria-pressed="false">
+            <span class="tab-day">День 2</span>
+            <span class="tab-sub">Практика · 10 вопросов</span>
+          </button>
+        </div>
+        <div class="panel" id="dayPanel"></div>
+      </div>
+      <p class="test-note">Результаты хранятся в журнале этого браузера и автоматически отправляются в общую таблицу.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-actions">
+        <button class="link-btn" type="button" id="openJournal">Журнал результатов</button>
+        <button class="link-btn" type="button" data-export>Скачать CSV</button>
+      </div>
+      <p class="credit">Шатохин Д. · 8Б · Гимназия № 49</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="dialog" id="journal">
+  <div class="dialog-head">
+    <div>
+      <p class="kicker">Журнал</p>
+      <h2>Результаты</h2>
+    </div>
+    <button class="icon-btn" type="button" id="closeJournal" aria-label="Закрыть журнал">×</button>
+  </div>
+  <p class="dialog-note">Локальная копия результатов в этом браузере. Дополнительно результаты автоматически записываются в онлайн-таблицу.</p>
+  <div class="table-wrap" id="journalBody"></div>
+  <div class="dialog-actions">
+    <button class="btn btn-ghost" type="button" data-export>Скачать CSV</button>
+    <button class="link-btn danger" type="button" id="clearJournal">Очистить журнал</button>
+  </div>
+</dialog>
+
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORE = { identity: "g49.identity.v1", results: "g49.results.v1" };
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwPSwB4Vlg11UVp-ac2PGRT5L98y6x_gUhXrL4FlbQbIo5xlQklrArzLhUymw-XBs/exec";
+  const LETTERS = ["А", "Б", "В", "Г"];
+  const NAME_RE = /^[А-ЯЁа-яёA-Za-z]+(?:[ -][А-ЯЁа-яёA-Za-z]+)*$/;
+  const CLASS_RE = /^(?:[1-9]|1[01])[А-Д]$/;
+  const LOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
+
+  const DAYS = {
+    1: {
+      label: "День 1",
+      theme: "Основы",
+      intro: "Десять вопросов о том, как общаться и помогать так, чтобы это было уместно. После каждого ответа — короткое объяснение.",
+      questions: [
+        {
+          text: "Как предложить помощь человеку на кресле-коляске?",
+          options: [
+            "Взяться за ручки и покатить — так быстрее",
+            "Спросить, нужна ли помощь, и уточнить, как её лучше оказать",
+            "Громко объяснить, как правильно, — вдруг человек не знает",
+            "Пройти мимо, чтобы не мешать"
+          ],
+          correct: 1,
+          explain: "Помощь начинается с вопроса. Человек лучше знает, что ему нужно, и может отказаться — это нормально."
+        },
+        {
+          text: "Как корректнее назвать человека?",
+          options: [
+            "«Человек с инвалидностью»",
+            "«Инвалид» — коротко и понятно",
+            "«Больной»",
+            "«Несчастный»"
+          ],
+          correct: 0,
+          explain: "«Инвалид» — юридический термин, он есть в законе. В общении корректнее «человек с инвалидностью»: сначала человек, потом особенность."
+        },
+        {
+          text: "С человеком беседует переводчик жестового языка. Куда смотреть?",
+          options: [
+            "На переводчика",
+            "На собеседника",
+            "В сторону, чтобы не смущать",
+            "На свои руки"
+          ],
+          correct: 1,
+          explain: "Разговор идёт с человеком, а переводчик помогает. Смотреть нужно на собеседника."
+        },
+        {
+          text: "В автобусе едет человек с собакой-поводырём. Что уместно?",
+          options: [
+            "Погладить собаку — она же хорошая",
+            "Не отвлекать собаку: она работает",
+            "Уступить место собаке",
+            "Сфотографировать её"
+          ],
+          correct: 1,
+          explain: "Собака-поводырь в это время работает. Гладить и подзывать её нельзя."
+        },
+        {
+          text: "Что такое доступная среда?",
+          options: [
+            "Условия, в которых удобно всем, включая людей с инвалидностью",
+            "Отдельная комната для людей с инвалидностью",
+            "Пандус у входа, и этого достаточно",
+            "Бесплатный Wi-Fi в школе"
+          ],
+          correct: 0,
+          explain: "Доступная среда — это пандусы, лифты, тактильная плитка, субтитры, понятные вывески и сайты. Она помогает не только людям с инвалидностью."
+        },
+        {
+          text: "Кого называют незрячим?",
+          options: [
+            "Человека, который плохо видит в темноте",
+            "Человека с полной или почти полной потерей зрения",
+            "Человека без очков",
+            "Человека, который щурится на солнце"
+          ],
+          correct: 1,
+          explain: "«Незрячий» — человек, который не видит или видит очень плохо. Очки здесь ни при чём."
+        },
+        {
+          text: "Пандус во дворе заставлен самокатами. Что сделать?",
+          options: [
+            "Молча убрать самокаты и уйти",
+            "Спросить человека, нужна ли помощь, и предложить освободить проход",
+            "Сказать: «Вы же привыкли»",
+            "Вызвать полицию"
+          ],
+          correct: 1,
+          explain: "Сначала спросить. Возможно, человек справится сам или попросит помочь иначе."
+        },
+        {
+          text: "Как говорить с человеком, который плохо слышит?",
+          options: [
+            "Кричать как можно громче",
+            "Говорить лицом к человеку, чётко, не закрывая рот",
+            "Писать слова пальцем в воздухе",
+            "Говорить ему в затылок"
+          ],
+          correct: 1,
+          explain: "Многие люди с нарушением слуха читают по губам. Крик искажает звук и мешает."
+        },
+        {
+          text: "Инвалидность всегда видна по внешнему виду?",
+          options: [
+            "Да, её легко заметить",
+            "Нет, многие нарушения незаметны",
+            "Только по походке",
+            "Только если человек в коляске"
+          ],
+          correct: 1,
+          explain: "Нарушения слуха, зрения, хронические болезни и ментальные особенности часто не видны. Не делай выводов по внешности."
+        },
+        {
+          text: "Что делает сайт доступным?",
+          options: [
+            "Мелкий серый текст на белом фоне",
+            "Контрастный текст, подписи к картинкам, работа с клавиатуры",
+            "Громкая музыка при входе",
+            "Маленькая кнопка «закрыть» в углу"
+          ],
+          correct: 1,
+          explain: "Доступность — это контраст, альтернативные тексты, управление с клавиатуры и понятная структура."
+        }
+      ]
+    },
+    2: {
+      label: "День 2",
+      theme: "Практика",
+      intro: "Второй день — про права, доступную среду и решения в реальных ситуациях. Он открывается на следующий день после первого.",
+      questions: [
+        {
+          text: "Какой закон в России закрепляет права людей с инвалидностью?",
+          options: [
+            "№ 181-ФЗ «О социальной защите инвалидов в РФ»",
+            "Правила дорожного движения",
+            "Закон о защите прав потребителей",
+            "Инструкция к микроволновке"
+          ],
+          correct: 0,
+          explain: "181-ФЗ — основной закон. Он описывает права, льготы и требования к доступности среды."
+        },
+        {
+          text: "Когда Россия ратифицировала Конвенцию ООН о правах инвалидов?",
+          options: ["В 1991 году", "В 2012 году", "В 2020 году", "Не ратифицировала"],
+          correct: 1,
+          explain: "Конвенция ратифицирована в 2012 году, и её нормы стали частью российского права."
+        },
+        {
+          text: "Что такое ИПРА?",
+          options: [
+            "Индивидуальная программа реабилитации и абилитации",
+            "Инструкция по проверке расписания автобусов",
+            "Институт помощи редким аллергикам",
+            "Игра «Пойми аббревиатуру»"
+          ],
+          correct: 0,
+          explain: "ИПРА описывает, какие условия и помощь нужны конкретному человеку."
+        },
+        {
+          text: "Для чего нужна тактильная плитка на полу?",
+          options: [
+            "Для красоты",
+            "Чтобы незрячие люди могли ориентироваться",
+            "Чтобы по ней было приятно ходить",
+            "Для массажа стоп"
+          ],
+          correct: 1,
+          explain: "Тактильная плитка подсказывает направление и предупреждает о препятствиях."
+        },
+        {
+          text: "Кому нужны субтитры в видео?",
+          options: [
+            "Только глухим людям",
+            "Всем: и людям с нарушением слуха, и тем, кто смотрит без звука",
+            "Только для иностранных фильмов",
+            "Никому, это лишнее"
+          ],
+          correct: 1,
+          explain: "Субтитры делают видео понятнее в шуме, без звука и при нарушении слуха."
+        },
+        {
+          text: "Новому коллеге с инвалидностью неудобно сидеть у прохода. Что делать?",
+          options: [
+            "Сказать, что ему и так нормально",
+            "Обсудить с ним, что нужно, и помочь переставить стол",
+            "Переставить всю мебель без спроса",
+            "Предложить работать только из дома"
+          ],
+          correct: 1,
+          explain: "Разумное приспособление — это небольшое изменение, которое обсуждают с человеком, а не решают за него."
+        },
+        {
+          text: "Какая формулировка корректнее?",
+          options: [
+            "«Прикованный к коляске»",
+            "«Человек, который пользуется креслом-коляской»",
+            "«Жертва болезни»",
+            "«Несчастный человек»"
+          ],
+          correct: 1,
+          explain: "Кресло-коляска — средство передвижения, а не цепь. «Прикованный» звучит как приговор."
+        },
+        {
+          text: "Что означает принцип «Ничего о нас без нас»?",
+          options: [
+            "Люди с инвалидностью участвуют в решениях, которые их касаются",
+            "Решения принимают только врачи",
+            "Нужно всё делать молча",
+            "Без разрешения нельзя выходить из дома"
+          ],
+          correct: 0,
+          explain: "Этот принцип закреплён в Конвенции ООН: решения принимаются вместе с теми, кого они касаются."
+        },
+        {
+          text: "Пандус с уклоном 45 градусов — это…",
+          options: [
+            "Отличный пандус, быстро съезжать",
+            "Опасный: нормы требуют значительно меньший уклон",
+            "Норма для всех зданий",
+            "Аттракцион"
+          ],
+          correct: 1,
+          explain: "Слишком крутой пандус опасен. По нормам уклон делают не более 1:20 — около 5%."
+        },
+        {
+          text: "Как помочь человеку с нарушением зрения перейти дорогу?",
+          options: [
+            "Взять за руку и быстро перевести",
+            "Предложить свою руку, описать маршрут и идти в его темпе",
+            "Сказать «там зелёный, беги»",
+            "Посоветовать смотреть внимательнее"
+          ],
+          correct: 1,
+          explain: "Предложи руку, дай человеку взяться самому, предупреди о бордюре и ступеньках."
+        }
+      ]
+    }
+  };
+
+  const $ = (selector, root) => (root || document).querySelector(selector);
+  const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const dom = {
+    root: document.documentElement,
+    gate: $("#gate"),
+    form: $("#startForm"),
+    firstName: $("#firstName"),
+    surname: $("#surname"),
+    classInput: $("#className"),
+    whoName: $("#whoName"),
+    change: $("#changeStudent"),
+    tabs: $$(".tab"),
+    testShell: $(".test-shell"),
+    panel: $("#dayPanel"),
+    live: $("#live"),
+    toast: $("#toast"),
+    journal: $("#journal"),
+    journalBody: $("#journalBody"),
+    openJournal: $("#openJournal"),
+    closeJournal: $("#closeJournal"),
+    clearJournal: $("#clearJournal"),
+    header: $("#topbar"),
+    main: $("#main"),
+    footer: $("#footer"),
+    heroTitle: $("#heroTitle")
+  };
+
+  const state = {
+    identity: null,
+    day: 1,
+    mode: "intro",
+    qIndex: 0,
+    answers: [],
+    answered: false,
+    result: null
+  };
+
+  function readStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function loadIdentity() {
+    const raw = readStore(STORE.identity, null);
+    if (!raw || typeof raw !== "object") return null;
+    const name = String(raw.name || "").trim();
+    const surname = String(raw.surname || "").trim();
+    const className = String(raw.className || "").trim().toUpperCase();
+    if (!name || !surname || !CLASS_RE.test(className)) return null;
+    return { name: name, surname: surname, className: className };
+  }
+
+  function isRecord(record) {
+    return !!record
+      && typeof record === "object"
+      && typeof record.id === "string"
+      && typeof record.name === "string"
+      && typeof record.surname === "string"
+      && typeof record.className === "string"
+      && (record.day === 1 || record.day === 2)
+      && Array.isArray(record.answers)
+      && Number.isFinite(record.score)
+      && Number.isFinite(record.total)
+      && typeof record.finishedAt === "string";
+  }
+
+  function getResults() {
+    const raw = readStore(STORE.results, []);
+    return Array.isArray(raw) ? raw.filter(isRecord) : [];
+  }
+
+  function saveRecord(record) {
+    const results = getResults();
+    results.push(record);
+    return writeStore(STORE.results, results);
+  }
+
+  async function sendToSheet(record) {
+    if (!SHEET_URL) return false;
+    const payload = {
+      finishedAt: formatDateTime(record.finishedAt),
+      className: record.className,
+      surname: record.surname,
+      name: record.name,
+      day: record.day,
+      answers: record.answers.map((value) => (value === null ? "—" : LETTERS[value])).join(" "),
+      score: record.score,
+      total: record.total
+    };
+
+    try {
+      await fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function resultsFor(identity, day) {
+    if (!identity) return [];
+    const name = identity.name.toLowerCase();
+    const surname = identity.surname.toLowerCase();
+    return getResults().filter((record) => record.day === day
+      && record.className === identity.className
+      && record.name.toLowerCase() === name
+      && record.surname.toLowerCase() === surname);
+  }
+
+  function latestResult(identity, day) {
+    const list = resultsFor(identity, day);
+    list.sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt));
+    return list[0] || null;
+  }
+
+  function day2Status(identity) {
+    const list = resultsFor(identity, 1);
+    if (!list.length) return { open: false, reason: "first", next: null };
+    const first = list.reduce((earliest, record) => (new Date(record.finishedAt) < new Date(earliest.finishedAt) ? record : earliest));
+    const next = new Date(first.finishedAt);
+    next.setHours(0, 0, 0, 0);
+    next.setDate(next.getDate() + 1);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return { open: today >= next, reason: "date", next: next };
+  }
+
+  function formatDate(date) {
+    return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(date);
+  }
+
+  function formatDateTime(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    const day = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(date);
+    const time = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" }).format(date);
+    return day + ", " + time;
+  }
+
+  function lockPage() {
+    dom.header.inert = true;
+    dom.main.inert = true;
+    dom.footer.inert = true;
+  }
+
+  function unlockPage() {
+    dom.header.inert = false;
+    dom.main.inert = false;
+    dom.footer.inert = false;
+  }
+
+  function toast(message) {
+    dom.toast.textContent = message;
+    dom.toast.classList.add("is-visible");
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(() => dom.toast.classList.remove("is-visible"), 2600);
+  }
+
+  function renderWho() {
+    if (!state.identity) {
+      dom.whoName.textContent = "";
+      return;
+    }
+    dom.whoName.textContent = state.identity.name + " " + state.identity.surname + " · " + state.identity.className;
+  }
+
+  function normalizeName(value) {
+    return value.replace(/\s+/g, " ").trim();
+  }
+
+  function normalizeClass(value) {
+    return value.replace(/\s+/g, "").toUpperCase();
+  }
+
+  function setError(input, message) {
+    const box = $("#" + input.id + "Error");
+    if (box) box.textContent = message;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+  }
+
+  function validateForm() {
+    const name = normalizeName(dom.firstName.value);
+    const surname = normalizeName(dom.surname.value);
+    const className = normalizeClass(dom.classInput.value);
+    let ok = true;
+
+    if (!name) {
+      setError(dom.firstName, "Напиши имя.");
+      ok = false;
+    } else if (name.length < 2 || name.length > 30 || !NAME_RE.test(name)) {
+      setError(dom.firstName, "Имя — 2–30 букв, без цифр и лишних символов.");
+      ok = false;
+    } else {
+      setError(dom.firstName, "");
+    }
+
+    if (!surname) {
+      setError(dom.surname, "Напиши фамилию.");
+      ok = false;
+    } else if (surname.length < 2 || surname.length > 30 || !NAME_RE.test(surname)) {
+      setError(dom.surname, "Фамилия — 2–30 букв, без цифр и лишних символов.");
+      ok = false;
+    } else {
+      setError(dom.surname, "");
+    }
+
+    if (!className) {
+      setError(dom.classInput, "Напиши класс, например 8Б.");
+      ok = false;
+    } else if (!CLASS_RE.test(className)) {
+      setError(dom.classInput, "Нужен класс (1–11) и буква от А до Д: например, 8Б или 10А.");
+      ok = false;
+    } else {
+      setError(dom.classInput, "");
+    }
+
+    dom.firstName.value = name;
+    dom.surname.value = surname;
+    dom.classInput.value = className;
+
+    if (!ok) {
+      const firstBad = $("[aria-invalid='true']", dom.form);
+      if (firstBad) firstBad.focus();
+      return null;
+    }
+
+    return { name: name, surname: surname, className: className };
+  }
+
+  function updateTabs() {
+    const status = day2Status(state.identity);
+    dom.tabs.forEach((tab) => {
+      const day = Number(tab.dataset.day);
+      const active = day === state.day;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", active ? "true" : "false");
+      tab.classList.toggle("is-locked", day === 2 && !status.open);
+      const sub = $(".tab-sub", tab);
+      const last = latestResult(state.identity, day);
+      if (day === 2 && !status.open) {
+        sub.textContent = status.reason === "first" ? "Практика · после дня 1" : "Практика · откроется завтра";
+      } else if (last) {
+        sub.textContent = DAYS[day].theme + " · " + last.score + " из " + last.total;
+      } else {
+        sub.textContent = DAYS[day].theme + " · 10 вопросов";
+      }
+    });
+  }
+
+  function openDay(day) {
+    state.day = day;
+    state.mode = "intro";
+    state.result = null;
+    state.answered = false;
+    updateTabs();
+    if (day === 2 && !day2Status(state.identity).open) {
+      renderLocked();
+      return;
+    }
+    renderIntro();
+  }
+
+  function renderIntro() {
+    const data = DAYS[state.day];
+    const last = latestResult(state.identity, state.day);
+    const action = last ? "Пройти день " + state.day + " заново" : "Начать день " + state.day;
+    dom.panel.innerHTML = ''
+      + '<div class="day-intro">'
+      + "<h3>" + (state.day === 1 ? "С чего начинается помощь" : "Права и реальные ситуации") + "</h3>"
+      + "<p>" + data.intro + "</p>"
+      + '<ul class="day-facts"><li>10 вопросов</li><li>1 балл за верный ответ</li><li>Разбор после каждого</li></ul>'
+      + (last ? '<p class="last-result">Последний результат: <b>' + last.score + " из " + last.total + "</b> · " + formatDateTime(last.finishedAt) + "</p>" : "")
+      + '<button class="btn btn-primary" type="button" data-action="start-day" data-day="' + state.day + '">' + action + "</button>"
+      + "</div>";
+    dom.live.textContent = data.label + ". " + data.intro;
+  }
+
+  function renderLocked() {
+    const status = day2Status(state.identity);
+    const first = status.reason === "first";
+    dom.panel.innerHTML = ''
+      + '<div class="locked">'
+      + '<span class="locked-icon" aria-hidden="true">' + LOCK_SVG + "</span>"
+      + '<p class="kicker">День 2 · Практика</p>'
+      + "<h3>" + (first ? "Сначала день 1" : "Откроется завтра") + "</h3>"
+      + "<p>" + (first
+        ? "Второй день станет доступен после первого. Начни с основ — там десять вопросов и разбор."
+        : "Первый день завершён. Следующие десять вопросов появятся " + formatDate(status.next) + ".")
+      + "</p>"
+      + '<button class="btn btn-primary" type="button" data-action="open-day" data-day="1">' + (first ? "Перейти ко дню 1" : "Вернуться ко дню 1") + "</button>"
+      + "</div>";
+    dom.live.textContent = first ? "День 2 откроется после первого дня." : "День 2 откроется " + formatDate(status.next) + ".";
+  }
+
+  function startDay(day) {
+    if (!state.identity) return;
+    if (day === 2 && !day2Status(state.identity).open) {
+      toast("День 2 откроется на следующий день");
+      return;
+    }
+    state.day = day;
+    state.qIndex = 0;
+    state.answers = new Array(DAYS[day].questions.length).fill(null);
+    state.answered = false;
+    state.result = null;
+    state.mode = "quiz";
+    updateTabs();
+    renderQuestion();
+    scrollPanel();
+  }
+
+  function currentQuestion() {
+    return DAYS[state.day].questions[state.qIndex];
+  }
+
+  function renderQuestion() {
+    const data = DAYS[state.day];
+    const question = currentQuestion();
+    const total = data.questions.length;
+    const answeredCount = state.answers.filter((value) => value !== null).length;
+    const score = state.answers.reduce((sum, value, index) => sum + (value === data.questions[index].correct ? 1 : 0), 0);
+    const last = state.qIndex === total - 1;
+    const hint = window.matchMedia("(hover: hover)").matches ? "Можно отвечать клавишами 1–4" : "Выбери один вариант";
+
+    dom.panel.innerHTML = ''
+      + '<div class="quiz">'
+      + '<div class="quiz-head"><p class="quiz-count">Вопрос <b>' + (state.qIndex + 1) + "</b> из " + total + '</p><p class="quiz-score">Верно: <b>' + score + "</b></p></div>"
+      + '<div class="bar" aria-hidden="true"><span class="bar-fill" style="width:' + (answeredCount / total) * 100 + '%"></span></div>'
+      + '<h3 class="q-text" id="qText" tabindex="-1">' + question.text + "</h3>"
+      + '<div class="options" role="group" aria-labelledby="qText">'
+      + question.options.map((option, index) => '<button class="option" type="button" data-index="' + index + '"><span class="letter" aria-hidden="true">' + LETTERS[index] + '</span><span class="option-text">' + esc(option) + "</span></button>").join("")
+      + "</div>"
+      + '<div class="feedback" id="feedback" role="status"></div>'
+      + '<div class="quiz-foot"><p class="quiz-hint">' + hint + '</p><button class="btn btn-primary" type="button" data-action="next" disabled>' + (last ? "Показать результат" : "Далее") + "</button></div>"
+      + "</div>";
+
+    const heading = $("#qText", dom.panel);
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  function chooseOption(index) {
+    if (state.mode !== "quiz" || state.answered) return;
+    const data = DAYS[state.day];
+    const question = currentQuestion();
+    if (index < 0 || index >= question.options.length) return;
+
+    state.answers[state.qIndex] = index;
+    state.answered = true;
+    const correct = index === question.correct;
+
+    $$(".option", dom.panel).forEach((button, optionIndex) => {
+      button.setAttribute("aria-disabled", "true");
+      if (optionIndex === question.correct) button.classList.add("is-correct");
+      else if (optionIndex === index) button.classList.add("is-wrong");
+      else button.classList.add("is-muted");
+    });
+
+    const feedback = $("#feedback", dom.panel);
+    feedback.classList.add(correct ? "is-good" : "is-bad");
+    feedback.innerHTML = "<p><b>" + (correct ? "Верно." : "Не совсем.") + "</b> "
+      + (correct ? question.explain : "Правильный ответ — " + LETTERS[question.correct] + ". " + question.explain)
+      + "</p>";
+
+    const score = state.answers.reduce((sum, value, i) => sum + (value === data.questions[i].correct ? 1 : 0), 0);
+    const scoreBox = $(".quiz-score b", dom.panel);
+    if (scoreBox) scoreBox.textContent = String(score);
+    const bar = $(".bar-fill", dom.panel);
+    if (bar) bar.style.width = (state.answers.filter((value) => value !== null).length / data.questions.length) * 100 + "%";
+
+    const next = $("[data-action='next']", dom.panel);
+    if (next) {
+      next.disabled = false;
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "nearest" });
+    }
+  }
+
+  function nextQuestion() {
+    if (state.mode !== "quiz" || !state.answered) return;
+    const total = DAYS[state.day].questions.length;
+    if (state.qIndex < total - 1) {
+      state.qIndex += 1;
+      state.answered = false;
+      renderQuestion();
+      scrollPanel();
+    } else {
+      finishDay();
+    }
+  }
+
+  function finishDay() {
+    const data = DAYS[state.day];
+    const score = state.answers.reduce((sum, value, index) => sum + (value === data.questions[index].correct ? 1 : 0), 0);
+    const record = {
+      id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+      name: state.identity.name,
+      surname: state.identity.surname,
+      className: state.identity.className,
+      day: state.day,
+      answers: state.answers.slice(),
+      score: score,
+      total: data.questions.length,
+      finishedAt: new Date().toISOString()
+    };
+    const saved = saveRecord(record);
+    sendToSheet(record);
+    state.result = record;
+    state.mode = "result";
+    updateTabs();
+    renderResult(record, saved);
+    scrollPanel();
+    if (!saved) toast("Результат не сохранился локально: браузер запретил запись.");
+  }
+
+  function verdict(ratio) {
+    if (ratio === 1) {
+      return { title: "Идеально", text: "Ты не просто знаешь правила — ты понимаешь, зачем они нужны." };
+    }
+    if (ratio >= 0.7) {
+      return { title: "Хороший результат", text: "Основы есть. Осталось закрепить детали — загляни в разбор ниже." };
+    }
+    if (ratio >= 0.4) {
+      return { title: "Есть над чем поработать", text: "Начало положено. Перечитай теорию и попробуй ещё раз: вопросы останутся те же." };
+    }
+    return { title: "Стоит вернуться к теории", text: "Это нормально: тема новая. Прочитай блок «Что важно знать» и пройди день заново." };
+  }
+
+  function reviewItems(record) {
+    const data = DAYS[record.day];
+    return record.answers.map((answer, index) => {
+      const question = data.questions[index];
+      const right = answer === question.correct;
+      const chosen = answer === null ? "—" : LETTERS[answer] + " — " + esc(question.options[answer]);
+      return "<li>"
+        + '<p class="review-q">' + (index + 1) + ". " + question.text + "</p>"
+        + '<p class="review-a ' + (right ? "is-good" : "is-bad") + '">Твой ответ: ' + chosen + "</p>"
+        + (right ? "" : '<p class="review-a is-good">Верно: ' + LETTERS[question.correct] + " — " + esc(question.options[question.correct]) + "</p>")
+        + "</li>";
+    }).join("");
+  }
+
+  function renderResult(record, saved) {
+    const data = DAYS[record.day];
+    const ratio = record.total ? record.score / record.total : 0;
+    const message = verdict(ratio);
+    const offset = (326.73 * (1 - ratio)).toFixed(2);
+    const status = day2Status(state.identity);
+    let cta = "";
+    let note = "";
+
+    if (record.day === 1) {
+      if (status.open) {
+        cta = '<button class="btn btn-primary" type="button" data-action="open-day" data-day="2">Перейти ко дню 2</button>';
+      } else {
+        note = "День 2 откроется " + formatDate(status.next) + ".";
+      }
+    } else {
+      cta = '<button class="btn btn-primary" type="button" data-action="journal">Открыть журнал</button>';
+    }
+
+    dom.panel.innerHTML = ''
+      + '<div class="result">'
+      + '<div class="ring" style="--offset:' + offset + '">'
+      + '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-fill" cx="60" cy="60" r="52"></circle></svg>'
+      + '<div class="ring-text"><b>' + record.score + "</b><span>из " + record.total + "</span></div>"
+      + "</div>"
+      + '<div class="result-copy">'
+      + '<p class="kicker">' + data.label + " · готово</p>"
+      + "<h3>" + message.title + "</h3>"
+      + "<p>" + message.text + "</p>"
+      + '<div class="result-actions">' + cta
+      + '<button class="btn btn-ghost" type="button" data-action="copy">Скопировать результат</button>'
+      + '<button class="btn btn-ghost" type="button" data-action="retry">Пройти заново</button>'
+      + "</div>"
+      + '<p class="result-note">' + (note ? note + " " : "") + (saved ? "Результат записан в журнал и отправлен в таблицу." : "Результат отправлен в таблицу.") + "</p>"
+      + "</div>"
+      + "</div>"
+      + '<details class="review"><summary>Разобрать ответы <span>' + record.total + ' вопросов</span></summary><ol>' + reviewItems(record) + "</ol></details>";
+
+    dom.live.textContent = data.label + ": " + record.score + " из " + record.total + ". " + message.title + ".";
+  }
+
+  function formatRecord(record) {
+    const answers = record.answers.map((value) => (value === null ? "—" : LETTERS[value])).join(", ");
+    return "Name: " + record.name
+      + " | 2Name: " + record.surname
+      + " | Class: " + record.className
+      + " | Day: " + record.day
+      + " | Answers: " + answers
+      + " | " + record.score + "/" + record.total;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (error) {
+        void error;
+      }
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+
+  async function copyResult() {
+    if (!state.result) return;
+    const ok = await copyText(formatRecord(state.result));
+    toast(ok ? "Результат скопирован" : "Не получилось скопировать");
+  }
+
+  function scrollPanel() {
+    dom.testShell.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth", block: "start" });
+  }
+
+  function openJournal() {
+    renderJournal();
+    if (typeof dom.journal.showModal === "function" && !dom.journal.open) {
+      dom.journal.showModal();
+    } else {
+      dom.journal.setAttribute("open", "");
+    }
+  }
+
+  function renderJournal() {
+    const results = getResults().slice().sort((a, b) => new Date(b.finishedAt) - new Date(a.finishedAt));
+    if (!results.length) {
+      dom.journalBody.innerHTML = '<p class="empty">Пока пусто. Пройди день 1 — и здесь появится первая запись.</p>';
+      return;
+    }
+    const rows = results.map((record) => '<tr>'
+      + "<td>" + esc(formatDateTime(record.finishedAt)) + "</td>"
+      + "<td>" + esc(record.className) + "</td>"
+      + "<td>" + esc(record.surname) + " " + esc(record.name) + "</td>"
+      + "<td>" + record.day + "</td>"
+      + '<td class="answers">' + record.answers.map((value) => (value === null ? "—" : LETTERS[value])).join(" ") + "</td>"
+      + "<td><b>" + record.score + "</b> / " + record.total + "</td>"
+      + "</tr>").join("");
+    dom.journalBody.innerHTML = '<table><thead><tr><th>Когда</th><th>Класс</th><th>Ученик</th><th>День</th><th>Ответы</th><th>Баллы</th></tr></thead><tbody>' + rows + "</tbody></table>";
+  }
+
+  function exportCsv() {
+    const results = getResults().slice().sort((a, b) => new Date(a.finishedAt) - new Date(b.finishedAt));
+    if (!results.length) {
+      toast("В журнале пока нет результатов");
+      return;
+    }
+    const rows = [["Дата", "Класс", "Фамилия", "Имя", "День", "Ответы", "Баллы", "Максимум"]];
+    results.forEach((record) => {
+      rows.push([
+        formatDateTime(record.finishedAt),
+        record.className,
+        record.surname,
+        record.name,
+        String(record.day),
+        record.answers.map((value) => (value === null ? "—" : LETTERS[value])).join(" "),
+        String(record.score),
+        String(record.total)
+      ]);
+    });
+    const quote = (value) => '"' + String(value).replace(/"/g, '""') + '"';
+    const csv = "\uFEFF" + rows.map((row) => row.map(quote).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "pomoshch-ryadom-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (!dom.journal.open) toast("CSV скачан");
+  }
+
+  function bind() {
+    dom.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const identity = validateForm();
+      if (!identity) return;
+      state.identity = identity;
+      writeStore(STORE.identity, identity);
+      dom.root.classList.remove("is-gate");
+      dom.root.classList.add("has-student");
+      dom.gate.hidden = true;
+      unlockPage();
+      renderWho();
+      openDay(1);
+      const previousBehavior = dom.root.style.scrollBehavior;
+      dom.root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      dom.root.style.scrollBehavior = previousBehavior;
+      dom.heroTitle.focus({ preventScroll: true });
+    });
+
+    dom.classInput.addEventListener("input", () => {
+      const clean = normalizeClass(dom.classInput.value).slice(0, 3);
+      if (dom.classInput.value !== clean) dom.classInput.value = clean;
+    });
+
+    [dom.firstName, dom.surname].forEach((input) => {
+      input.addEventListener("blur", () => {
+        const clean = normalizeName(input.value);
+        if (clean) input.value = clean.charAt(0).toUpperCase() + clean.slice(1);
+      });
+    });
+
+    [dom.firstName, dom.surname, dom.classInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        if (input.getAttribute("aria-invalid") === "true") setError(input, "");
+      });
+    });
+
+    dom.change.addEventListener("click", () => {
+      if (!window.confirm("Выйти и ввести другое имя? Результаты останутся в журнале.")) return;
+      state.identity = null;
+      state.mode = "intro";
+      state.result = null;
+      try {
+        localStorage.removeItem(STORE.identity);
+      } catch (error) {
+        void error;
+      }
+      dom.form.reset();
+      [dom.firstName, dom.surname, dom.classInput].forEach((input) => setError(input, ""));
+      dom.gate.hidden = false;
+      dom.root.classList.add("is-gate");
+      dom.root.classList.remove("has-student");
+      lockPage();
+      dom.firstName.focus();
+    });
+
+    dom.tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const day = Number(tab.dataset.day);
+        if (state.mode === "quiz") {
+          toast("Сначала заверши текущий день");
+          return;
+        }
+        if (day === state.day) return;
+        openDay(day);
+      });
+    });
+
+    dom.panel.addEventListener("click", (event) => {
+      const actionButton = event.target.closest("[data-action]");
+      if (actionButton) {
+        const action = actionButton.dataset.action;
+        if (action === "start-day") startDay(Number(actionButton.dataset.day || state.day));
+        else if (action === "next") nextQuestion();
+        else if (action === "retry") startDay(state.day);
+        else if (action === "copy") copyResult();
+        else if (action === "open-day") openDay(Number(actionButton.dataset.day));
+        else if (action === "journal") openJournal();
+        return;
+      }
+      const option = event.target.closest(".option");
+      if (option && state.mode === "quiz" && !state.answered) {
+        chooseOption(Number(option.dataset.index));
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (state.mode !== "quiz" || state.answered) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const tag = (event.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || event.target.isContentEditable) return;
+      const index = ["1", "2", "3", "4"].indexOf(event.key);
+      if (index !== -1) {
+        event.preventDefault();
+        chooseOption(index);
+      }
+    });
+
+    $$(".myth").forEach((card) => {
+      const verdictValue = card.dataset.verdict;
+      $$(".myth-btn", card).forEach((button) => {
+        button.addEventListener("click", () => {
+          if (card.classList.contains("is-answered")) return;
+          card.classList.add("is-answered");
+          const right = button.dataset.choice === verdictValue;
+          button.classList.add(right ? "is-right" : "is-wrong");
+          if (!right) {
+            const correctButton = $('.myth-btn[data-choice="' + verdictValue + '"]', card);
+            if (correctButton) correctButton.classList.add("is-right");
+          }
+          $$(".myth-btn", card).forEach((item) => { item.disabled = true; });
+          const explain = $(".myth-explain", card);
+          if (explain) {
+            explain.hidden = false;
+            dom.live.textContent = explain.textContent;
+          }
+        });
+      });
+    });
+
+    dom.openJournal.addEventListener("click", openJournal);
+    dom.closeJournal.addEventListener("click", () => dom.journal.close());
+    $$("[data-export]").forEach((button) => button.addEventListener("click", exportCsv));
+
+    dom.clearJournal.addEventListener("click", () => {
+      if (!getResults().length) {
+        toast("Журнал уже пуст");
+        return;
+      }
+      if (!window.confirm("Удалить все результаты в этом браузере? Отменить это будет нельзя.")) return;
+      try {
+        localStorage.removeItem(STORE.results);
+      } catch (error) {
+        void error;
+      }
+      renderJournal();
+      openDay(1);
+      toast("Журнал очищен");
+    });
+
+    dom.journal.addEventListener("click", (event) => {
+      if (event.target !== dom.journal) return;
+      const box = dom.journal.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right
+        && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) dom.journal.close();
+    });
+  }
+
+  function init() {
+    bind();
+    state.identity = loadIdentity();
+    if (state.identity) {
+      dom.root.classList.remove("is-gate");
+      dom.root.classList.add("has-student");
+      dom.gate.hidden = true;
+      unlockPage();
+      renderWho();
+      const status = day2Status(state.identity);
+      const secondDone = resultsFor(state.identity, 2).length > 0;
+      openDay(status.open && !secondDone ? 2 : 1);
+    } else {
+      dom.root.classList.add("is-gate");
+      lockPage();
+      dom.gate.hidden = false;
+      window.setTimeout(() => dom.firstName.focus(), 60);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
